@@ -1,0 +1,105 @@
+:root {
+    /* Paleta Oficial AQUA LIFE */
+    --bg-deep: #06111F;
+    --bg-surface: #0B1D33;
+    --bg-surface-2: #0F2744;
+    --bg-glass: rgba(11, 29, 51, 0.68);
+    --bg-glass-strong: rgba(8, 22, 40, 0.88);
+    --bg-glass-hover: rgba(18, 45, 77, 0.85);
+    
+    --color-cyan: #00CFFF;
+    --color-turquoise: #00E5C0;
+    --color-eco-green: #39E58C;
+    --color-white: #F5FAFF;
+    --color-warning: #FFB703;
+    --color-danger: #FF4D6D;
+    
+    --text-main: #F5FAFF;
+    --text-muted: #94B3D1;
+    --text-dark: #06111F;
+
+    /* Gradientes */
+    --grad-primary: linear-gradient(135deg, #00CFFF 0%, #00E5C0 50%, #39E58C 100%);
+    --grad-cyan: linear-gradient(135deg, #00CFFF 0%, #0088CC 100%);
+    --grad-dark: radial-gradient(circle at top right, #0D2744 0%, #06111F 70%);
+    
+    /* Sombras y Neón */
+    --glow-cyan: 0 0 20px rgba(0, 207, 255, 0.35);
+    --glow-turquoise: 0 0 20px rgba(0, 229, 192, 0.35);
+    --glow-green: 0 0 20px rgba(57, 229, 140, 0.35);
+    --border-glass: 1px solid rgba(0, 207, 255, 0.2);
+    --border-glass-bright: 1px solid rgba(0, 229, 192, 0.45);
+    
+    /* Layout y Transiciones */
+    --sidebar-width: 265px;
+    --topbar-height: 70px;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --transition: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-deep);
+    background-image: var(--grad-dark);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Scrollbar personalizado futurista */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 207, 255, 0.25);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-cyan);
+}
+
+/* Orbes luminosos de fondo */
+.bg-orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(110px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.35;
+}
+.orb-1 {
+    width: 420px;
+    height: 420px;
+    background: var(--color-cyan);
+    top: -120px;
+    right: -100px;
+}
+.orb-2 {
+    width: 380px;
+    height: 380px;
+    background: var(--color-eco-green);
+    bottom: -140px;
+    left: -100px;
+    opacity: 0.22;
+}
+
+.hidden {
+    display: none !important;
+}

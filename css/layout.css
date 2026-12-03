@@ -1,0 +1,265 @@
+/* =========================================================
+   AQUA LIFE - LAYOUT GLOBAL Y CUADRÍCULAS DE TARJETAS
+   ========================================================= */
+
+.app-shell {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+}
+
+/* Barra Lateral Fija */
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(6, 17, 31, 0.95);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-right: var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+    padding: 0 0.5rem 1.15rem;
+    border-bottom: var(--border-glass);
+    margin-bottom: 0.85rem;
+}
+
+.sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    overflow-y: auto;
+    padding-right: 0.2rem;
+}
+
+.sidebar-footer {
+    padding-top: 0.85rem;
+    border-top: var(--border-glass);
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+}
+
+.nav-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.72rem 0.95rem;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.nav-item i {
+    width: 18px;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.nav-item:hover {
+    background: rgba(0, 207, 255, 0.08);
+    color: var(--text-main);
+}
+
+.nav-item.active {
+    background: var(--grad-primary);
+    color: var(--bg-deep);
+    font-weight: 700;
+    box-shadow: var(--glow-cyan);
+}
+
+/* Área Principal */
+.main-area {
+    flex: 1;
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Barra Superior */
+.topbar {
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: rgba(6, 17, 31, 0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: var(--border-glass);
+    padding: 0 1.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-shrink: 0;
+}
+
+.user-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.32rem 0.75rem 0.32rem 0.38rem;
+    border-radius: 999px;
+    background: rgba(13, 35, 62, 0.75);
+    border: var(--border-glass);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.user-chip:hover {
+    border-color: var(--color-cyan);
+    background: rgba(0, 207, 255, 0.12);
+}
+
+.user-chip img {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Contenedor de Contenido */
+.page-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 1.75rem;
+    min-width: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* Cuadrículas Generales y de Catálogos (Retos, Recompensas, Equipos) */
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.grid-3,
+.challenges-grid,
+.rewards-grid,
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+}
+
+/* Ajuste de imágenes dentro de tarjetas de retos y premios */
+.challenge-card img,
+.reward-card img,
+.glass-card > img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Botón Hamburguesa oculto en escritorio */
+.mobile-only {
+    display: none !important;
+}
+
+@media (max-width: 1120px) {
+    .grid-3,
+    .challenges-grid,
+    .rewards-grid,
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 960px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-area {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .mobile-only {
+        display: inline-flex !important;
+    }
+
+    .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .grid-2,
+    .grid-3,
+    .grid-4,
+    .challenges-grid,
+    .rewards-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 0 1rem;
+    }
+
+    .page-content {
+        padding: 1.15rem;
+    }
+
+    .hide-mobile {
+        display: none;
+    }
+}

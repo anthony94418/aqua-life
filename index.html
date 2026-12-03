@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQUA LIFE | Future Eco System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- Librerías Visuales CDN: Three.js y Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <div id="app"></div>
+
+    <!-- Sistema Global de Modales -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+        <div class="modal-box glass-card" id="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-title">Título del Modal</h3>
+                <button class="btn-icon" id="modal-close" aria-label="Cerrar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <!-- Scripts del Núcleo -->
+    <script src="js/config.js"></script>
+    <script src="js/avatars.js"></script>
+    <script src="js/mock-data.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/ui.js"></script>
+    <!-- Todos los Módulos del Ecosistema -->
+    <script src="js/modules/landing.js"></script>
+    <script src="js/modules/auth.js"></script>
+    <script src="js/modules/dashboard.js"></script>
+    <script src="js/modules/challenges.js"></script>
+    <script src="js/modules/gamification.js"></script>
+    <script src="js/modules/league.js"></script>
+    <script src="js/modules/rewards.js"></script>
+    <script src="js/modules/community.js"></script>
+    <script src="js/modules/aqua-ai.js"></script>
+    <script src="js/modules/planet3d.js"></script>
+    <script src="js/modules/eco-impact.js"></script>
+    <script src="js/modules/admin.js"></script>
+    <!-- Router y App -->
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
